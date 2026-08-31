@@ -11,6 +11,15 @@ settings changes to server administrators.
 - Volume control (0-100%).
 - Manual disconnect.
 
+## Supported links
+The bot only accepts **HTTP(S) URLs** (set via `/setplaylist`) — no local file paths:
+- **Direct audio streams** — Icecast/Shoutcast endpoints, `.mp3`, `.aac`, etc. Passed straight to FFmpeg.
+- **`.m3u` / `.m3u8` playlists** — resolved to the first concrete stream URL. Nested
+  playlists are followed recursively up to 3 levels deep.
+
+Anything FFmpeg can decode is playable; the URL body is handed to FFmpeg when it is not
+an m3u playlist.
+
 ## Setup
 1. Install Python 3.10+.
 2. Install dependencies:
